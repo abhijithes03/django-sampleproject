@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{%url 'reg'%}" method="POST">
+    {%csrf_token%}
+
+    <label for="fname">Firstname</label>
+    <input type="text" name="fname" placeholder="enter your firstname">
+    <br>
+    <br>
+    <label for="lname">Lastname</label>
+    <input type="text" name="lname" placeholder="enter your lastname">
+    <br>
+    <br>
+    <label for="age">AGE</label>
+    <input type="number" name="age">
+    <br>
+    <br>
+    <label for="uname">Username</label>
+    <input type="text" name="uname" placeholder="Set username">
+    <br>
+    <br>
+    <label for="pwrd">Password</label>
+    <input type="password" name="pwrd" placeholder="set password">
+    <br>
+    <br>
+    <input type="submit" value="Submit">
+    <br>
+    </form>
+    {%if messages%}
+        {%for msg in messages%}
+        <script>
+            alert('{{msg}}');
+        </script>
+        {%endfor%}
+    {%endif%}
+</body>
+</html>
